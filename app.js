@@ -22,13 +22,28 @@
     pickle: { name: '피클AI', avatar: '🥒' },
     muse: { name: '메타 뮤즈', avatar: '🎼' },
     bird: { name: '네이버 버드', avatar: '🐦' },
+    claude: { name: '클로드', avatar: '✳️' },
+    grok: { name: '그록', avatar: '🛰️' },
   };
-  const TARGETS = ['pickle', 'agent-room', 'naver-bird'];
+  const TARGETS = ['pickle', 'agent-room', 'naver-bird', 'claude', 'grok'];
+  const DESK_PLACEHOLDER = {
+    pickle: '지시할 내용을 적어 주세요. 예) 이번 주 무료 이벤트 정리해서 알려줘',
+    'agent-room': '기획·아이디어를 물어보세요. 예) 12월 콘텐츠 아이디어 5개만 뽑아줘',
+    'naver-bird': '네이버 일을 맡겨 보세요. 예) 네이버 메일에서 미확인 영수증만 추려줘',
+    claude: '클로드에게 맡겨 보세요. 예) 이 공지문 3문장으로 줄여줘',
+    grok: '그록에게 물어보세요. 예) 지금 X에서 화제인 무료 이벤트 훑어줘',
+  };
   const POLL_MS = { desk: 25000, chat: 28000 };
   const TURN_CHOICES = [4, 6, 8];
   const HEADER_RE = /^\[자동 회의\s*(\d+)\s*\/\s*(\d+)\]\s*/;
 
-  const whoOf = (source) => (source === 'pickle' ? 'pickle' : source === 'naver-bird' ? 'bird' : 'muse');
+  const SOURCE_TO_PERSON = {
+    pickle: 'pickle',
+    'naver-bird': 'bird',
+    claude: 'claude',
+    grok: 'grok',
+  };
+  const whoOf = (source) => SOURCE_TO_PERSON[source] || 'muse';
   const labelOf = (source) => PEOPLE[whoOf(source)].name;
   const isConfigReady = () => {
     const clientOk =
@@ -396,12 +411,7 @@
       button.classList.toggle('is-active', button.dataset.target === S.target);
     });
     dom.deskHint.textContent = `${labelOf(S.target)}에게 한 번 지시합니다.`;
-    dom.deskInput.placeholder =
-      S.target === 'pickle'
-        ? '지시할 내용을 적어 주세요. 예) 이번 주 무료 이벤트 정리해서 알려줘'
-        : S.target === 'naver-bird'
-          ? '네이버 일을 맡겨 보세요. 예) 네이버 메일에서 미확인 영수증만 추려줘'
-          : '기획·아이디어를 물어보세요. 예) 12월 콘텐츠 아이디어 5개만 뽑아줘';
+    dom.deskInput.placeholder = DESK_PLACEHOLDER[S.target] || DESK_PLACEHOLDER.pickle;
   }
 
   function applyComposerState() {

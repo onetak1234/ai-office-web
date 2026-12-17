@@ -15,14 +15,15 @@
   <div class="gate-card">
     <div class="gate-mark">🗂️</div>
     <h1>AI 비서실</h1>
-    <p class="gate-sub">피클AI · 메타 뮤즈 · 네이버 버드가 함께 있는 방</p>
+    <p class="gate-sub">피클AI · 메타 뮤즈 · 네이버 버드 · 클로드 · 그록이 함께 있는 방</p>
     <div id="google-button" class="google-button" aria-label="Google 로그인"></div>
     <p id="gate-status" class="gate-status" role="status"></p>
     <p id="config-warning" class="config-warning" hidden>
       <strong>설정이 아직 비어 있어요.</strong><br>
       <code>config.js</code>의 <code>GOOGLE_CLIENT_ID</code>와 <code>RELAY_BASE_URL</code>을 실제 값으로 바꾼 뒤 다시 열어 주세요.
     </p>
-    <p class="gate-foot">허용된 Google 계정만 들어올 수 있어요. 로그인 정보는 이 탭을 닫으면 사라집니다.</p>
+    <p class="gate-foot">허용된 Google 계정만 들어올 수 있어요. 로그인 정보는 이 탭을 닫으면 사라집니다.<br>
+      다섯 명(피클AI·메타 뮤즈·네이버 버드·클로드·그록)에게 각각 지시할 수 있어요.</p>
   </div>
 </div>
 
@@ -68,6 +69,16 @@
           <span class="target-emoji">🐦</span>
           <span class="target-name">네이버 버드</span>
           <span class="target-role">네이버 담당</span>
+        </button>
+        <button class="target" data-target="claude" type="button">
+          <span class="target-emoji">✳️</span>
+          <span class="target-name">클로드</span>
+          <span class="target-role">검토·글쓰기</span>
+        </button>
+        <button class="target" data-target="grok" type="button">
+          <span class="target-emoji">🛰️</span>
+          <span class="target-name">그록</span>
+          <span class="target-role">실시간·트렌드</span>
         </button>
       </div>
 

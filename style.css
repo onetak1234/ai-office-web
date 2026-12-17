@@ -19,6 +19,14 @@
   --bird: #eefcf4;
   --bird-line: #a5e6bf;
   --bird-ink: #06713c;
+  --claude: #fbeee6;
+  --claude-line: #eec7b2;
+  --claude-ink: #a04a26;
+  --claude-deep: #d97757;
+  --grok: #e9ecf2;
+  --grok-line: #b8c0cd;
+  --grok-ink: #232b38;
+  --grok-deep: #2b3240;
   --shadow: 0 1px 2px rgba(23, 24, 28, 0.04), 0 8px 24px rgba(23, 24, 28, 0.06);
   --radius: 18px;
   --tap: 44px;
@@ -253,7 +261,7 @@ button { cursor: pointer; }
 /* ── 대상 선택 (비서실 지시) ───────────────────────────── */
 .target-switch {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -294,6 +302,24 @@ button { cursor: pointer; }
 }
 
 .target[data-target="naver-bird"].is-active .target-role { color: var(--bird-ink); }
+
+/* 클로드 — 테라코타·앰버 */
+.target[data-target="claude"].is-active {
+  border-color: var(--claude-deep);
+  background: var(--claude);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.14);
+}
+
+.target[data-target="claude"].is-active .target-role { color: var(--claude-ink); }
+
+/* 그록 — 다크 슬레이트 */
+.target[data-target="grok"].is-active {
+  border-color: var(--grok-deep);
+  background: var(--grok);
+  box-shadow: 0 0 0 3px rgba(43, 50, 64, 0.12);
+}
+
+.target[data-target="grok"].is-active .target-role { color: var(--grok-ink); }
 
 /* ── 입력 ─────────────────────────────────────────────── */
 .composer {
@@ -381,6 +407,8 @@ button { cursor: pointer; }
 .desk-target-pickle { color: var(--mint-ink); }
 .desk-target-muse { color: var(--lav-ink); }
 .desk-target-bird { color: var(--bird-ink); }
+.desk-target-claude { color: var(--claude-ink); }
+.desk-target-grok { color: var(--grok-ink); }
 .desk-time { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 .state {
@@ -417,6 +445,16 @@ button { cursor: pointer; }
   background: var(--bird);
   border: 1px solid var(--bird-line);
   border-left: 3px solid var(--naver);
+}
+.desk-answer-claude {
+  background: var(--claude);
+  border: 1px solid var(--claude-line);
+  border-left: 3px solid var(--claude-deep);
+}
+.desk-answer-grok {
+  background: var(--grok);
+  border: 1px solid var(--grok-line);
+  border-left: 3px solid var(--grok-deep);
 }
 
 .desk-answer-name {
@@ -518,6 +556,8 @@ body.has-pending .chat-status .dot {
 .avatar-pickle { background: #c8eedc; border-color: var(--mint-line); }
 .avatar-muse { background: #ded5fb; border-color: var(--lav-line); }
 .avatar-bird { background: #e4fbee; border-color: var(--naver); }
+.avatar-claude { background: #f7ded0; border-color: var(--claude-deep); }
+.avatar-grok { background: var(--grok-deep); border-color: #1b212c; }
 
 .msg-body {
   display: flex;
@@ -586,6 +626,20 @@ body.has-pending .chat-status .dot {
   background: var(--bird);
   border: 1px solid var(--bird-line);
   border-left: 3px solid var(--naver);
+  border-bottom-left-radius: 6px;
+}
+
+.msg-claude .bubble {
+  background: var(--claude);
+  border: 1px solid var(--claude-line);
+  border-left: 3px solid var(--claude-deep);
+  border-bottom-left-radius: 6px;
+}
+
+.msg-grok .bubble {
+  background: var(--grok);
+  border: 1px solid var(--grok-line);
+  border-left: 3px solid var(--grok-deep);
   border-bottom-left-radius: 6px;
 }
 
@@ -761,6 +815,15 @@ body.has-pending .chat-status .dot {
 .desk-list::-webkit-scrollbar-thumb {
   background: #ded9cf;
   border-radius: 999px;
+}
+
+/* ── 반응형: 대상 카드 5개 ─────────────────────────────── */
+@media (max-width: 760px) {
+  /* 3개 + 2개 두 줄: 첫 줄은 3칸, 둘째 줄(클로드·그록)은  칸 */
+  .target-switch { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .target { grid-column: span 2; }
+  .target[data-target="claude"],
+  .target[data-target="grok"] { grid-column: span 3; }
 }
 
 /* ── 반응형: 390px 모바일 ─────────────────────────────── */
