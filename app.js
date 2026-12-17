@@ -21,12 +21,14 @@
     me: { name: '나', avatar: '🙂' },
     pickle: { name: '피클AI', avatar: '🥒' },
     muse: { name: '메타 뮤즈', avatar: '🎼' },
+    bird: { name: '네이버 버드', avatar: '🐦' },
   };
+  const TARGETS = ['pickle', 'agent-room', 'naver-bird'];
   const POLL_MS = { desk: 25000, chat: 28000 };
   const TURN_CHOICES = [4, 6, 8];
   const HEADER_RE = /^\[자동 회의\s*(\d+)\s*\/\s*(\d+)\]\s*/;
 
-  const whoOf = (source) => (source === 'pickle' ? 'pickle' : 'muse');
+  const whoOf = (source) => (source === 'pickle' ? 'pickle' : source === 'naver-bird' ? 'bird' : 'muse');
   const labelOf = (source) => PEOPLE[whoOf(source)].name;
   const isConfigReady = () => {
     const clientOk =
@@ -46,7 +48,9 @@
     turns: TURN_CHOICES.includes(Number(sessionStorage.getItem(STORE_KEY.turns)))
       ? Number(sessionStorage.getItem(STORE_KEY.turns))
       : 4,
-    target: sessionStorage.getItem(STORE_KEY.target) === 'agent-room' ? 'agent-room' : 'pickle',
+    target: TARGETS.includes(sessionStorage.getItem(STORE_KEY.target))
+      ? sessionStorage.getItem(STORE_KEY.target)
+      : 'pickle',
     items: [],
     meetings: [],
     acked: new Set(),
@@ -395,7 +399,9 @@
     dom.deskInput.placeholder =
       S.target === 'pickle'
         ? '지시할 내용을 적어 주세요. 예) 이번 주 무료 이벤트 정리해서 알려줘'
-        : '기획·아이디어를 물어보세요. 예) 12월 콘텐츠 아이디어 5개만 뽑아줘';
+        : S.target === 'naver-bird'
+          ? '네이버 일을 맡겨 보세요. 예) 네이버 메일에서 미확인 영수증만 추려줘'
+          : '기획·아이디어를 물어보세요. 예) 12월 콘텐츠 아이디어 5개만 뽑아줘';
   }
 
   function applyComposerState() {

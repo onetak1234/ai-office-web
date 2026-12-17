@@ -15,6 +15,10 @@
   --lav: #e7e2fb;
   --lav-line: #d2c9f7;
   --lav-ink: #4b3b93;
+  --naver: #03c75a;
+  --bird: #eefcf4;
+  --bird-line: #a5e6bf;
+  --bird-ink: #06713c;
   --shadow: 0 1px 2px rgba(23, 24, 28, 0.04), 0 8px 24px rgba(23, 24, 28, 0.06);
   --radius: 18px;
   --tap: 44px;
@@ -249,7 +253,7 @@ button { cursor: pointer; }
 /* ── 대상 선택 (비서실 지시) ───────────────────────────── */
 .target-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -269,6 +273,10 @@ button { cursor: pointer; }
 .target-emoji { grid-area: emoji; font-size: 20px; }
 .target-name { grid-area: name; font-size: 13.5px; font-weight: 700; }
 .target-role { grid-area: role; font-size: 11px; color: var(--ink-soft); }
+.target-name,
+.target-role { min-width: 0; }
+.target-name { line-height: 1.22; word-break: keep-all; }
+.target-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .target.is-active {
   border-color: #1d6b4f;
@@ -277,6 +285,15 @@ button { cursor: pointer; }
 }
 
 .target.is-active .target-role { color: var(--mint-ink); }
+
+/* 네이버 버드 — 네이버 초록 */
+.target[data-target="naver-bird"].is-active {
+  border-color: var(--naver);
+  background: #e9fbf0;
+  box-shadow: 0 0 0 3px rgba(3, 199, 90, 0.1);
+}
+
+.target[data-target="naver-bird"].is-active .target-role { color: var(--bird-ink); }
 
 /* ── 입력 ─────────────────────────────────────────────── */
 .composer {
@@ -363,6 +380,7 @@ button { cursor: pointer; }
 .desk-target { font-weight: 700; }
 .desk-target-pickle { color: var(--mint-ink); }
 .desk-target-muse { color: var(--lav-ink); }
+.desk-target-bird { color: var(--bird-ink); }
 .desk-time { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 .state {
@@ -395,6 +413,11 @@ button { cursor: pointer; }
 
 .desk-answer-pickle { background: var(--mint); border: 1px solid var(--mint-line); }
 .desk-answer-muse { background: var(--lav); border: 1px solid var(--lav-line); }
+.desk-answer-bird {
+  background: var(--bird);
+  border: 1px solid var(--bird-line);
+  border-left: 3px solid var(--naver);
+}
 
 .desk-answer-name {
   display: block;
@@ -494,6 +517,7 @@ body.has-pending .chat-status .dot {
 .avatar-me { background: #fff1a8; border-color: #f2dd80; }
 .avatar-pickle { background: #c8eedc; border-color: var(--mint-line); }
 .avatar-muse { background: #ded5fb; border-color: var(--lav-line); }
+.avatar-bird { background: #e4fbee; border-color: var(--naver); }
 
 .msg-body {
   display: flex;
@@ -555,6 +579,13 @@ body.has-pending .chat-status .dot {
 .msg-muse .bubble {
   background: var(--lav);
   border: 1px solid var(--lav-line);
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bird .bubble {
+  background: var(--bird);
+  border: 1px solid var(--bird-line);
+  border-left: 3px solid var(--naver);
   border-bottom-left-radius: 6px;
 }
 
@@ -742,10 +773,10 @@ body.has-pending .chat-status .dot {
   .main { padding: 0 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
   .panel { padding: 13px 11px 10px; border-radius: 0 0 16px 16px; }
   .panel-head h2, .chat-title h2 { font-size: 15px; }
-  .target { padding: 9px 10px; column-gap: 7px; }
-  .target-emoji { font-size: 17px; }
-  .target-name { font-size: 12.5px; }
-  .target-role { font-size: 10px; }
+  .target { padding: 9px 8px; column-gap: 6px; }
+  .target-emoji { font-size: 16px; }
+  .target-name { font-size: 12px; }
+  .target-role { font-size: 9.5px; letter-spacing: -0.2px; }
   .composer { padding: 8px; border-radius: 14px; }
   .composer textarea { font-size: 13.5px; }
   .send { padding: 0 14px; font-size: 13px; }
@@ -763,6 +794,8 @@ body.has-pending .chat-status .dot {
 
 @media (max-width: 360px) {
   .target-role { display: none; }
+  .target-emoji { font-size: 15px; }
+  .target-name { font-size: 11.5px; }
   .who { display: none; }
   .mode-switch .mode { padding: 5px 8px; }
 }
